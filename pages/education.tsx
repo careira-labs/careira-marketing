@@ -55,10 +55,10 @@ const IconHead = () => (
 );
 
 const CHANGES = [
-  { icon: <IconClock />, title: 'Personalised guidance at scale', body: 'Every student gets a career profile and ranked, explained matches, so advisers start from evidence, not a blank page.' },
+  { icon: <IconClock />, title: 'Personalised guidance at scale', body: 'Every student gets a career profile and ranked, explained matches, so advisors start from evidence, not a blank page.' },
   { icon: <IconLayers />, title: 'Context, not keywords', body: 'Skills, placements, projects and interests are all weighed, so students find roles that genuinely fit their background.' },
   { icon: <IconShuffle />, title: 'Transferable skills, new paths', body: 'Adjacent strengths come to the surface, opening credible career paths students might never have considered.' },
-  { icon: <IconSync />, title: 'One view across your team', body: 'Caseloads, notes and appointments are shared across advisers, so everyone sees where each student stands.' },
+  { icon: <IconSync />, title: 'One view across your team', body: 'Caseloads, notes and appointments are shared across advisors, so everyone sees where each student stands.' },
   { icon: <IconDoc />, title: 'Your opportunities, well targeted', body: 'Post internships, placements and graduate roles privately, aim them at a cohort and see who applies.' },
   { icon: <IconShield />, title: 'Privacy students control', body: 'Profiles and matches stay private until students choose to share them. Built for GDPR, with full data erasure.' },
 ];
@@ -96,7 +96,7 @@ const SCATTER: [number, number, number, number][] = [
 ];
 
 const PERSONAS = [
-  { icon: <IconAdviser />, title: 'Careers adviser', body: 'You want personalised guidance for every student, without a bigger caseload.' },
+  { icon: <IconAdviser />, title: 'Careers advisor', body: 'You want personalised guidance for every student, without a bigger caseload.' },
   { icon: <IconLead />, title: 'Employability lead', body: 'You want the opportunities you secure to reach the students they suit.' },
   { icon: <IconHead />, title: 'Head of careers', body: 'You want stronger engagement and graduate outcomes across every cohort.' },
 ];
@@ -180,7 +180,7 @@ export default function EducationPage() {
               Careira is an AI job-matching platform that works alongside your careers service. It turns each
               student&apos;s CV, placements and achievements into a structured career profile, matches it against
               live roles and your own opportunities, and explains every recommendation. Students apply where they
-              have a real chance, and your advisers can guide more of them.
+              have a real chance, and your advisors can guide more of them.
             </p>
             <a href="#book-a-call" className="cta-button">Book a call</a>
           </div>
@@ -220,7 +220,7 @@ export default function EducationPage() {
         <section className="banner reveal">
           <div className="wrap">
             <p>
-              Careira doesn&apos;t replace your advisers. It lets them reach every student, not just the ones who
+              Careira doesn&apos;t replace your advisors. It lets them reach every student, not just the ones who
               walk through the door.
             </p>
           </div>
