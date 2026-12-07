@@ -5,6 +5,15 @@ import RoleMatchProfile from '../components/proof/RoleMatchProfile';
 import EmailSignupForm from '../components/EmailSignupForm';
 import { useScrollReveal } from '../lib/useScrollReveal';
 import { useStickySignup } from '../hooks/useStickySignup';
+import { serviceSchema } from '../lib/schema';
+
+const EMPLOYERS_SCHEMA = serviceSchema({
+  path: '/employers',
+  name: 'Careira for Employers',
+  description:
+    'Explained candidate matching for in-house talent teams. Every applicant is assessed against the same role criteria and returned as a ranked, explained list – internal and external candidates alike – with defensible reasoning hiring managers can trust and past applicants rematched against new roles.',
+  audienceType: 'In-house talent acquisition and hiring teams',
+});
 
 /* ── Icons (white glyphs, sit inside coral circles) ── */
 const IconClock = () => (
@@ -149,6 +158,10 @@ export default function EmployersPage() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.careira.com/employers" />
         <link rel="canonical" href="https://www.careira.com/employers" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(EMPLOYERS_SCHEMA) }}
+        />
       </Head>
 
       <PublicNav theme="dark" />

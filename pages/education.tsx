@@ -6,6 +6,15 @@ import CareerMatchProfile from '../components/proof/CareerMatchProfile';
 import { useScrollReveal } from '../lib/useScrollReveal';
 import { validateEmail } from '../lib/validation';
 import { submitEducationEnquiry } from '../lib/api';
+import { serviceSchema } from '../lib/schema';
+
+const EDUCATION_SCHEMA = serviceSchema({
+  path: '/education',
+  name: 'Careira for Universities and Careers Services',
+  description:
+    'Evidence-based job matching for university careers services. Every student gets a structured career profile and ranked, explained matches against live roles and the university’s own opportunities, so advisors can guide more of the cohort and track engagement and outcomes.',
+  audienceType: 'University careers services, employability teams and higher education institutions',
+});
 
 /* ── Icons (white glyphs, sit inside coral circles) ── */
 const IconClock = () => (
@@ -165,6 +174,10 @@ export default function EducationPage() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.careira.com/education" />
         <link rel="canonical" href="https://www.careira.com/education" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(EDUCATION_SCHEMA) }}
+        />
       </Head>
 
       <PublicNav theme="dark" />

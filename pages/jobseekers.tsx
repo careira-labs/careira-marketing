@@ -9,6 +9,15 @@ import StrengthsGapsRisks from '../components/proof/StrengthsGapsRisks';
 import EmailSignupForm from '../components/EmailSignupForm';
 import { useScrollReveal } from '../lib/useScrollReveal';
 import { useStickySignup } from '../hooks/useStickySignup';
+import { serviceSchema } from '../lib/schema';
+
+const JOBSEEKERS_SCHEMA = serviceSchema({
+  path: '/jobseekers',
+  name: 'Careira for Jobseekers',
+  description:
+    'Explained job matching for jobseekers at every career stage. Careira turns your whole background into a structured career profile, shows you the roles genuinely worth your time with the reasoning behind every match, and helps you tailor your CV to the roles you pursue. Free to start.',
+  audienceType: 'Jobseekers, graduates and career changers',
+});
 
 /* ── Icons (white glyphs, sit inside coral circles) ── */
 const IconUserCheck = () => (
@@ -157,6 +166,10 @@ export default function JobseekersPage() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.careira.com/jobseekers" />
         <link rel="canonical" href="https://www.careira.com/jobseekers" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JOBSEEKERS_SCHEMA) }}
+        />
       </Head>
 
       <PublicNav theme="dark" />

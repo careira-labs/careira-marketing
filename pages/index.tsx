@@ -12,6 +12,7 @@ import PreferenceConflicts from '../components/proof/PreferenceConflicts';
 import ScoreBreakdown from '../components/proof/ScoreBreakdown';
 import { useScrollReveal } from '../lib/useScrollReveal';
 import { useStickySignup } from '../hooks/useStickySignup';
+import { ORGANIZATION, SOFTWARE_APPLICATION } from '../lib/schema';
 import { useState, useEffect, useCallback, useRef } from 'react';
 
 const AUDIENCE_CARDS = [
@@ -210,6 +211,10 @@ export default function HomePage() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.careira.com/" />
         <link rel="canonical" href="https://www.careira.com/" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([ORGANIZATION, SOFTWARE_APPLICATION]) }}
+        />
       </Head>
 
       <PublicNav theme="dark" />

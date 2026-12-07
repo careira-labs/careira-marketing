@@ -5,6 +5,15 @@ import RoleMatchProfile from '../components/proof/RoleMatchProfile';
 import EmailSignupForm from '../components/EmailSignupForm';
 import { useScrollReveal } from '../lib/useScrollReveal';
 import { useStickySignup } from '../hooks/useStickySignup';
+import { serviceSchema } from '../lib/schema';
+
+const RECRUITERS_SCHEMA = serviceSchema({
+  path: '/recruiters',
+  name: 'Careira for Recruiters',
+  description:
+    'Explained candidate matching for specialist recruiters. Careira reads candidates and roles the way an experienced recruiter does – whole background, not keywords – and produces ranked, explained longlists and shortlists with reasons tied to the role, including rematching known candidates against new searches.',
+  audienceType: 'Recruitment agencies and specialist recruiters',
+});
 
 /* ── Icons (white glyphs, sit inside coral circles) ── */
 const IconClock = () => (
@@ -118,6 +127,10 @@ export default function RecruitersPage() {
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.careira.com/recruiters" />
         <link rel="canonical" href="https://www.careira.com/recruiters" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(RECRUITERS_SCHEMA) }}
+        />
       </Head>
 
       <PublicNav theme="dark" />
