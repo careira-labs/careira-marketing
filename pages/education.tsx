@@ -164,13 +164,13 @@ export default function EducationPage() {
   return (
     <>
       <Head>
-        <title>For Education – Careira</title>
+        <title>Job Matching for University Careers Services – Careira</title>
         <meta
           name="description"
-          content="Transparent, skills-first job matching for students and careers teams. Careira turns each student's experience into a career profile, matches it against live roles and your own opportunities, and explains every recommendation."
+          content="Evidence-based, explained job matching for university careers services. Careira helps careers teams improve graduate outcomes: structured student profiles, skills-first matches with reasoning, and consent-led, GDPR-compliant rollout."
         />
-        <meta property="og:title" content="For Education – Careira" />
-        <meta property="og:description" content="Transparent, skills-first job matching for students and careers teams. Careira works alongside your careers service to give personalised, explained guidance at scale." />
+        <meta property="og:title" content="Job Matching for University Careers Services – Careira" />
+        <meta property="og:description" content="Evidence-based, explained job matching for students and careers teams. Careira works alongside your careers service to improve graduate outcomes with personalised, explained guidance at scale." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.careira.com/education" />
         <link rel="canonical" href="https://www.careira.com/education" />
@@ -373,6 +373,24 @@ export default function EducationPage() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Governance & compliance (grey) */}
+        <section className="governance reveal">
+          <div className="wrap">
+            <h2>Governance and compliance built in</h2>
+            <ul className="gov-list">
+              <li><span className="gov-mark">&#10003;</span>Built for GDPR: consent-led onboarding, student-controlled sharing, full data erasure on request.</li>
+              <li><span className="gov-mark">&#10003;</span>Cyber Essentials certified &ndash; the UK government-backed security standard.</li>
+              <li><span className="gov-mark">&#10003;</span>Active AI governance programme designed around the EU AI Act&apos;s requirements for employment-related systems.</li>
+              <li><span className="gov-mark">&#10003;</span>Every match explained and auditable &ndash; reasoning your team can review, not a black box.</li>
+            </ul>
+            <p className="gov-links">
+              Read more: <a href="/trust">Trust &amp; Compliance</a> &middot;{' '}
+              <a href="/data-processing-addendum">Data Processing Addendum</a> &middot;{' '}
+              <a href="/faq">FAQ</a>
+            </p>
           </div>
         </section>
 
@@ -900,6 +918,48 @@ export default function EducationPage() {
           line-height: 1.6;
           color: #4C526A;
           margin: 0;
+        }
+
+        /* Governance (grey) */
+        .governance {
+          background: #F2F4F6;
+          padding: 4rem 0;
+        }
+
+        .gov-list {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          max-width: 760px;
+        }
+
+        .gov-list li {
+          display: flex;
+          align-items: flex-start;
+          gap: 0.75rem;
+          font-size: 1.0625rem;
+          line-height: 1.6;
+          color: #33374A;
+          padding: 0.5rem 0;
+        }
+
+        .gov-mark {
+          flex-shrink: 0;
+          color: #FF7A6F;
+          font-weight: 700;
+          line-height: 1.6;
+        }
+
+        .gov-links {
+          font-size: 0.9375rem;
+          color: #667085;
+          margin: 1.25rem 0 0;
+        }
+
+        .gov-links a {
+          color: #4C526A;
+          font-weight: 600;
+          text-decoration: underline;
         }
 
         /* Book a call (dark) */
