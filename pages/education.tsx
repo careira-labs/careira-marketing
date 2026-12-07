@@ -188,7 +188,7 @@ export default function EducationPage() {
           <div className="wrap">
             <span className="eyebrow eyebrow-dark">For careers services</span>
             <h1>Better guidance, better outcomes.</h1>
-            <p className="lead">Transparent, skills-first job matching for students and careers teams</p>
+            <p className="lead">Transparent, skills-first job matching that defends every recommendation</p>
             <p className="intro">
               Careira is an AI job-matching platform that works alongside your careers service. It turns each
               student&apos;s CV, placements and achievements into a structured career profile, matches it against
