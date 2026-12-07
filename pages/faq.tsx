@@ -229,7 +229,10 @@ export default function FaqPage() {
           <div className="wrap">
             <h1>Frequently asked questions</h1>
             <p className="lead">
-              How Careira works, how it&apos;s governed, and what it looks like for your organisation.
+              Careira is a career intelligence platform: structured, explained job matching for
+              universities, careers services, recruiters, employers and jobseekers. These are the
+              questions we&apos;re asked most &ndash; about how matching works, how it&apos;s governed,
+              and what it looks like in practice.
             </p>
           </div>
         </section>
