@@ -10,6 +10,7 @@ export const ORGANIZATION = {
   name: 'Careira',
   legalName: 'Careira Ltd',
   url: SITE,
+  logo: `${SITE}/assets/LOGO-Careira-bitone.png`,
   email: 'info@careira.com',
   description:
     'Careira is a UK-based career intelligence company. It builds structured, explained job matching and employability tools for universities, careers services, recruiters, employers and jobseekers.',
