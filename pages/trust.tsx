@@ -256,8 +256,8 @@ export default function TrustPage() {
 
         .cert-card {
           display: flex;
-          align-items: flex-start;
-          gap: 1.25rem;
+          align-items: center;
+          gap: 1.5rem;
           padding: 1.5rem;
           background: #F2F4F6;
           border: 1px solid #E3E6EC;
