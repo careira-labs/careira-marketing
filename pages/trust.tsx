@@ -3,9 +3,9 @@ import PublicNav from '../components/PublicNav';
 import Footer from '../components/Footer';
 
 // NOTE: badges/links below reflect only what is true today.
-// When obtained, add a "Cyber Essentials" badge; when the accessibility
-// statement and the public summaries are hosted, move them from
-// "Available on request" up to "Published documents" with real hrefs.
+// When the accessibility statement and the public summaries are hosted,
+// move them from "Available on request" up to "Published documents" with
+// real hrefs.
 
 export default function TrustPage() {
   return (
@@ -29,6 +29,7 @@ export default function TrustPage() {
 
             <div className="badges">
               <span className="badge">ICO registered &middot; ZC110377</span>
+              <span className="badge">Cyber Essentials certified</span>
               <span className="badge">UK GDPR</span>
               <span className="badge">Signed sub-processor DPAs</span>
               <span className="badge">Transfer Risk Assessments</span>
@@ -40,6 +41,10 @@ export default function TrustPage() {
             <h2>At a glance</h2>
             <ul className="glance">
               <li>Personal data is encrypted in transit (TLS, HSTS) and at rest (AES-256).</li>
+              <li>
+                Independently certified to Cyber Essentials, the UK government-backed cyber
+                security standard.
+              </li>
               <li>Our AI supports decisions; it never makes them. A person reviews outcomes.</li>
               <li>
                 Roles vary by relationship: for people who sign up directly we are the
@@ -57,6 +62,26 @@ export default function TrustPage() {
               </li>
             </ul>
           </section>
+
+          <a
+            className="cert-card"
+            href="https://registry.blockmarktech.com/certificates/67dcc121-59c7-48df-8233-cc199fbd6a74/active/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              className="cert-logo"
+              alt="Cyber Essentials certified"
+              src="https://registry.blockmarktech.com/certificates/67dcc121-59c7-48df-8233-cc199fbd6a74/email-image/?width=192&height=192"
+              width={96}
+              height={96}
+              loading="lazy"
+            />
+            <span className="cert-text">
+              <span className="cert-title">Cyber Essentials certified</span>
+              <span className="cert-verify">Verify this certificate &#8599;</span>
+            </span>
+          </a>
 
           <section className="docs">
             <h2>Published documents</h2>
@@ -225,6 +250,49 @@ export default function TrustPage() {
           height: 8px;
           border-radius: 50%;
           background: #FF7A6F;
+        }
+
+        .cert-card {
+          display: flex;
+          align-items: center;
+          gap: 1.25rem;
+          padding: 1rem 1.5rem;
+          background: #F2F4F6;
+          border: 1px solid #E3E6EC;
+          border-radius: 12px;
+          margin-bottom: 1.75rem;
+          text-decoration: none;
+          transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .cert-card:hover {
+          border-color: #FF7A6F;
+          box-shadow: 0 4px 14px rgba(255, 122, 111, 0.15);
+        }
+
+        .cert-logo {
+          flex: 0 0 auto;
+          width: 96px;
+          height: 96px;
+          border-radius: 8px;
+        }
+
+        .cert-text {
+          display: flex;
+          flex-direction: column;
+          gap: 0.25rem;
+        }
+
+        .cert-title {
+          color: #33374A;
+          font-size: 1.05rem;
+          font-weight: 600;
+        }
+
+        .cert-verify {
+          color: #FF7A6F;
+          font-size: 0.9rem;
+          font-weight: 600;
         }
 
         .docs {
