@@ -25,7 +25,7 @@ export default function TrustPage() {
         <div className="container">
           <header className="head">
             <h1>Trust &amp; Compliance</h1>
-            <p className="updated">How we protect personal data &middot; Last updated: 2 November 2026</p>
+            <p className="updated">How we protect personal data &middot; Last updated: 8 December 2026</p>
 
             <div className="badges">
               <span className="badge">ICO registered &middot; ZC110377</span>
@@ -41,10 +41,6 @@ export default function TrustPage() {
             <h2>At a glance</h2>
             <ul className="glance">
               <li>Personal data is encrypted in transit (TLS, HSTS) and at rest (AES-256).</li>
-              <li>
-                Independently certified to Cyber Essentials, the UK government-backed cyber
-                security standard.
-              </li>
               <li>Our AI supports decisions; it never makes them. A person reviews outcomes.</li>
               <li>
                 Roles vary by relationship: for people who sign up directly we are the
@@ -79,6 +75,12 @@ export default function TrustPage() {
             />
             <span className="cert-text">
               <span className="cert-title">Cyber Essentials certified</span>
+              <span className="cert-desc">
+                Cyber Essentials is the UK government-backed certification scheme developed by
+                the National Cyber Security Centre. Our certification confirms Careira has been
+                independently assessed against the five technical controls that guard against
+                the most common internet-based cyber attacks.
+              </span>
               <span className="cert-verify">Verify this certificate &#8599;</span>
             </span>
           </a>
@@ -254,9 +256,9 @@ export default function TrustPage() {
 
         .cert-card {
           display: flex;
-          align-items: center;
+          align-items: flex-start;
           gap: 1.25rem;
-          padding: 1rem 1.5rem;
+          padding: 1.5rem;
           background: #F2F4F6;
           border: 1px solid #E3E6EC;
           border-radius: 12px;
@@ -280,13 +282,19 @@ export default function TrustPage() {
         .cert-text {
           display: flex;
           flex-direction: column;
-          gap: 0.25rem;
+          gap: 0.5rem;
         }
 
         .cert-title {
           color: #33374A;
           font-size: 1.05rem;
           font-weight: 600;
+        }
+
+        .cert-desc {
+          color: #4C526A;
+          font-size: 0.92rem;
+          line-height: 1.6;
         }
 
         .cert-verify {
@@ -425,6 +433,11 @@ export default function TrustPage() {
 
           .panel {
             padding: 1.5rem 1.25rem;
+          }
+
+          .cert-card {
+            flex-direction: column;
+            gap: 1rem;
           }
         }
       `}</style>
