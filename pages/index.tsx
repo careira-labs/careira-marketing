@@ -206,6 +206,7 @@ export default function HomePage() {
           name="description"
           content="Careira helps people understand their strengths, see where they fit, and move forward with confidence. A career intelligence system, not a job board."
         />
+        <meta name="business-profile-verification" content="m92CWlU68Id7stVaGyP8HNvUatqd64NncBjCd9NN5qE" />
         <meta property="og:title" content="Careira – Work that fits, found faster" />
         <meta property="og:description" content="Careira helps people understand their strengths, see where they fit, and move forward with confidence." />
         <meta property="og:type" content="website" />
