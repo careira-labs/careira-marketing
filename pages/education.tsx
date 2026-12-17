@@ -3,6 +3,8 @@ import { useState } from 'react';
 import PublicNav from '../components/PublicNav';
 import Footer from '../components/Footer';
 import CareerMatchProfile from '../components/proof/CareerMatchProfile';
+import InstitutionDashboard from '../components/proof/InstitutionDashboard';
+import EvidenceStrip from '../components/EvidenceStrip';
 import { useScrollReveal } from '../lib/useScrollReveal';
 import { validateEmail } from '../lib/validation';
 import { submitEducationEnquiry } from '../lib/api';
@@ -62,6 +64,32 @@ const IconHead = () => (
     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
   </svg>
 );
+
+// Each pair is a question a university DPO reliably asks, with the answer Careira can stand behind.
+// Wording verified against the shipped product (backend audit, 2026-12). The lawful-basis answer is
+// framed per-purpose and defers the core basis to the signed DPA, not a public-task claim on the page.
+const DPIA_QA = [
+  {
+    q: 'What is the lawful basis for processing our students’ data?',
+    a: 'Documented per purpose and reconciled with your DPA. Anything that leaves the university – sharing a profile with employers, contact, outcomes reporting, benchmarking – needs the student’s explicit, granular, revocable consent.',
+  },
+  {
+    q: 'Is this automated decision-making about our students?',
+    a: 'Careira scores and ranks roles, and we say so plainly. Every recommendation is explained, with the reasoning and the gaps shown to advisors and students. A person stays in the decision, never a black box.',
+  },
+  {
+    q: 'Can cohort outcomes re-identify an individual?',
+    a: 'No. Outcomes are aggregate-only and consent-based, and any group under 10 students is withheld entirely – no count, no statistics – enforced in our backend, not just hidden in the interface.',
+  },
+  {
+    q: 'Can a student have their data erased?',
+    a: 'Yes, on request. Their consents, profile, matches and documents are removed, and until then the student controls what they share.',
+  },
+  {
+    q: 'Where does the data go?',
+    a: 'UK and EU infrastructure. A DPA and current sub-processor list are available on request; Cyber Essentials certified, with an active EU AI Act governance programme for employment systems.',
+  },
+];
 
 const CHANGES = [
   { icon: <IconClock />, title: 'Personalised guidance at scale', body: 'Every student gets a career profile and ranked, explained matches, so advisors start from evidence, not a blank page.' },
@@ -199,6 +227,17 @@ export default function EducationPage() {
           </div>
         </section>
 
+        {/* Evidence strip (white) */}
+        <section className="evidence reveal">
+          <EvidenceStrip
+            items={[
+              { figure: '60,000+', label: 'live UK roles' },
+              { figure: '15,000+', label: 'early-careers roles' },
+            ]}
+            footnote="Live UK roles on Careira, December 2026. Matchable means public, currently open and seen within the last 14 days. Early-careers spans graduate, entry and junior roles."
+          />
+        </section>
+
         {/* Student profile proof (grey) */}
         <section className="proof reveal">
           <div className="wrap wrap-center">
@@ -208,6 +247,27 @@ export default function EducationPage() {
               shortlistLabel="4 strong matches"
               footerNote="Careira explains every match – how the student fits the role, and any gaps"
             />
+          </div>
+        </section>
+
+        {/* Institution intelligence (dark) */}
+        <section className="cohort reveal">
+          <div className="wrap">
+            <div className="cohort-grid">
+              <div className="cohort-text">
+                <span className="eyebrow">For the whole institution</span>
+                <h2 className="h2-dark">See your whole cohort, not a self-selected few</h2>
+                <p className="cohort-lead">
+                  Careers teams are judged on outcomes they can rarely see coming. Careira turns every
+                  student&apos;s profile into a live cohort picture: who is engaging, who is ready, and where you
+                  are ahead of or behind the national benchmark for their subjects &ndash; the evidence your next
+                  TEF and Graduate Outcomes return will ask for, building from day one.
+                </p>
+              </div>
+              <div className="cohort-art">
+                <InstitutionDashboard />
+              </div>
+            </div>
           </div>
         </section>
 
@@ -376,16 +436,19 @@ export default function EducationPage() {
           </div>
         </section>
 
-        {/* Governance & compliance (grey) */}
-        <section className="governance reveal">
+        {/* Supports your DPIA (grey) */}
+        <section className="dpia reveal">
           <div className="wrap">
-            <h2>Governance and compliance built in</h2>
-            <ul className="gov-list">
-              <li><span className="gov-mark">&#10003;</span>Built for GDPR: consent-led onboarding, student-controlled sharing, full data erasure on request.</li>
-              <li><span className="gov-mark">&#10003;</span>Cyber Essentials certified &ndash; the UK government-backed security standard.</li>
-              <li><span className="gov-mark">&#10003;</span>Active AI governance programme designed around the EU AI Act&apos;s requirements for employment-related systems.</li>
-              <li><span className="gov-mark">&#10003;</span>Every match explained and auditable &ndash; reasoning your team can review, not a black box.</li>
-            </ul>
+            <span className="eyebrow">Supports your DPIA</span>
+            <h2>Answers your data protection office before they ask</h2>
+            <div className="qa-list">
+              {DPIA_QA.map((item, i) => (
+                <div className="qa" key={i}>
+                  <p className="qa-q">{item.q}</p>
+                  <p className="qa-a">{item.a}</p>
+                </div>
+              ))}
+            </div>
             <p className="gov-links">
               Read more: <a href="/trust">Trust &amp; Compliance</a> &middot;{' '}
               <a href="/data-processing-addendum">Data Processing Addendum</a> &middot;{' '}
@@ -554,6 +617,39 @@ export default function EducationPage() {
         .proof {
           background: #F2F4F6;
           padding: 4rem 0;
+        }
+
+        /* Evidence strip (white) */
+        .evidence {
+          background: #FFFFFF;
+          padding: 3rem 0;
+          border-bottom: 1px solid #EDEFF2;
+        }
+
+        /* Institution intelligence (dark) */
+        .cohort {
+          background: #33374A;
+          background-image: radial-gradient(ellipse at 70% 30%, rgba(255, 122, 111, 0.06) 0%, transparent 55%);
+          padding: 5rem 0;
+        }
+
+        .cohort-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 3rem;
+          align-items: center;
+        }
+
+        .cohort-lead {
+          font-size: 1.0625rem;
+          line-height: 1.7;
+          color: rgba(255, 255, 255, 0.72);
+          margin: 1.25rem 0 0;
+        }
+
+        .cohort-art {
+          display: flex;
+          justify-content: center;
         }
 
         /* What changes (white) */
@@ -920,34 +1016,41 @@ export default function EducationPage() {
           margin: 0;
         }
 
-        /* Governance (grey) */
-        .governance {
+        /* Supports your DPIA (grey) */
+        .dpia {
           background: #F2F4F6;
           padding: 4rem 0;
         }
 
-        .gov-list {
-          list-style: none;
-          margin: 0;
-          padding: 0;
-          max-width: 760px;
+        .qa-list {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 1.25rem;
+          margin: 2rem 0 0;
         }
 
-        .gov-list li {
-          display: flex;
-          align-items: flex-start;
-          gap: 0.75rem;
-          font-size: 1.0625rem;
-          line-height: 1.6;
-          color: #33374A;
-          padding: 0.5rem 0;
+        .qa {
+          background: #FFFFFF;
+          border: 1px solid #EAECEF;
+          border-left: 3px solid #FF7A6F;
+          border-radius: 12px;
+          padding: 1.5rem;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
         }
 
-        .gov-mark {
-          flex-shrink: 0;
-          color: #FF7A6F;
+        .qa-q {
+          font-size: 1rem;
           font-weight: 700;
+          color: #33374A;
+          margin: 0 0 0.5rem;
+          line-height: 1.4;
+        }
+
+        .qa-a {
+          font-size: 0.9375rem;
           line-height: 1.6;
+          color: #4C526A;
+          margin: 0;
         }
 
         .gov-links {
@@ -1151,7 +1254,9 @@ export default function EducationPage() {
           .changes-grid,
           .compare-grid,
           .steps,
-          .personas-grid {
+          .personas-grid,
+          .cohort-grid,
+          .qa-list {
             grid-template-columns: 1fr;
           }
           .steps {
