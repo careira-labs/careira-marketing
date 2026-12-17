@@ -250,7 +250,7 @@ export default function InstitutionDashboard() {
         .foot {
           display: flex;
           justify-content: space-between;
-          gap: 1rem;
+          gap: 1.5rem;
           margin-top: 1rem;
           padding-top: 0.875rem;
           border-top: 1px solid #E5E7EB;
@@ -258,10 +258,14 @@ export default function InstitutionDashboard() {
           color: #667085;
         }
 
+        .foot span {
+          flex: 1 1 0;
+          min-width: 0;
+        }
+
         .foot-note {
           font-style: italic;
           text-align: right;
-          flex-shrink: 0;
         }
 
         @media (max-width: 560px) {
