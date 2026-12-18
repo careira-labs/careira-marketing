@@ -1,9 +1,11 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 
 interface PublicNavProps {
   theme?: 'dark' | 'light';
+  // Optional control pinned to the right edge of the nav (e.g. the education region switcher).
+  rightSlot?: ReactNode;
 }
 
 const SEGMENT_PAGES = ['/starting-out', '/starting-again', '/stepping-up'];
@@ -16,7 +18,7 @@ const ORG_SEGMENTS = [
 ];
 const ORG_PATHS = ORG_SEGMENTS.map((s) => s.href);
 
-export default function PublicNav({ theme = 'dark' }: PublicNavProps) {
+export default function PublicNav({ theme = 'dark', rightSlot }: PublicNavProps) {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [orgDropdownOpen, setOrgDropdownOpen] = useState(false);
@@ -25,7 +27,10 @@ export default function PublicNav({ theme = 'dark' }: PublicNavProps) {
   const orgTriggerRef = useRef<HTMLDivElement>(null);
 
   const isJobseekerActive = JOBSEEKER_PATHS.includes(router.pathname);
-  const isOrgActive = ORG_PATHS.includes(router.pathname);
+  // Match sub-paths too, so regional variants like /education/us keep the section active.
+  const isOrgActive = ORG_PATHS.some(
+    (p) => router.pathname === p || router.pathname.startsWith(`${p}/`)
+  );
 
   // Track scroll for backdrop blur
   useEffect(() => {
@@ -144,6 +149,8 @@ export default function PublicNav({ theme = 'dark' }: PublicNavProps) {
                 </div>
               )}
             </div>
+
+            {rightSlot && <div className="nav-right-slot">{rightSlot}</div>}
           </div>
 
           {/* Hamburger button (mobile only) */}
@@ -174,13 +181,14 @@ export default function PublicNav({ theme = 'dark' }: PublicNavProps) {
               <Link
                 key={seg.href}
                 href={seg.href}
-                className={`mobile-sub-link ${router.pathname === seg.href ? 'mobile-active' : ''}`}
+                className={`mobile-sub-link ${router.pathname === seg.href || router.pathname.startsWith(`${seg.href}/`) ? 'mobile-active' : ''}`}
                 onClick={() => setMenuOpen(false)}
               >
                 <span className="mobile-sub-label">{seg.label}</span>
                 <span className="mobile-sub-subtitle">{seg.subtitle}</span>
               </Link>
             ))}
+            {rightSlot && <div className="mobile-region">{rightSlot}</div>}
           </div>
         )}
       </nav>
@@ -229,6 +237,18 @@ export default function PublicNav({ theme = 'dark' }: PublicNavProps) {
           display: flex;
           align-items: center;
           gap: 2rem;
+        }
+
+        /* Right-pinned control (region switcher), divided from the nav links */
+        .nav-right-slot {
+          display: flex;
+          align-items: center;
+          padding-left: 1.25rem;
+          border-left: 1px solid ${theme === 'dark' ? 'rgba(255, 255, 255, 0.14)' : '#E5E7EB'};
+        }
+
+        .mobile-region {
+          padding: 1rem 0 0.25rem;
         }
 
         :global(.nav-link) {

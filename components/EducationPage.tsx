@@ -191,8 +191,7 @@ export default function EducationPage({ region = 'uk' }: { region?: Region }) {
         />
       </Head>
 
-      <PublicNav theme="dark" />
-      <EducationRegionSwitcher region={region} />
+      <PublicNav theme="dark" rightSlot={<EducationRegionSwitcher region={region} />} />
 
       <main>
         {/* Hero (dark) */}

@@ -5,9 +5,9 @@ import type { Region } from '../lib/educationRegion';
 // middleware (x-vercel-ip-country); this lets a visitor override when the guess
 // is wrong (VPN, traveller, multi-region institution). The choice is persisted in
 // a strictly-functional cookie that middleware honours on future visits.
-const TARGET: Record<Region, { label: string; flag: string; href: string }> = {
-  uk: { label: 'UK', flag: '🇬🇧', href: '/education' },
-  us: { label: 'US', flag: '🇺🇸', href: '/education/us' },
+const TARGET: Record<Region, { label: string; href: string }> = {
+  uk: { label: 'UK', href: '/education' },
+  us: { label: 'US', href: '/education/us' },
 };
 
 export default function EducationRegionSwitcher({ region }: { region: Region }) {
@@ -30,28 +30,28 @@ export default function EducationRegionSwitcher({ region }: { region: Region }) 
           aria-pressed={r === region}
           onClick={() => choose(r)}
         >
-          <span aria-hidden="true">{TARGET[r].flag}</span> {TARGET[r].label}
+          {TARGET[r].label}
         </button>
       ))}
 
       <style jsx>{`
         .region-switcher {
-          display: flex;
-          justify-content: center;
+          display: inline-flex;
+          align-items: center;
           gap: 6px;
-          padding: 10px 16px 0;
-          background: #1a1d2b;
         }
         .region-btn {
           display: inline-flex;
           align-items: center;
-          gap: 6px;
-          padding: 6px 14px;
-          font-size: 14px;
+          justify-content: center;
+          min-width: 50px;
+          padding: 5px 13px;
+          font-size: 13px;
           font-weight: 600;
-          color: rgba(255, 255, 255, 0.6);
+          line-height: 1.2;
+          color: rgba(255, 255, 255, 0.72);
           background: transparent;
-          border: 1px solid rgba(255, 255, 255, 0.18);
+          border: 1px solid rgba(255, 255, 255, 0.22);
           border-radius: 999px;
           cursor: pointer;
           transition: color 0.15s, border-color 0.15s, background 0.15s;
